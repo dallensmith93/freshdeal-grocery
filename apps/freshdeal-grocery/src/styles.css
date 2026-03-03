@@ -1,0 +1,56 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #123;
+  background: linear-gradient(180deg, #f9fff6 0%, #eff8ef 100%);
+}
+body {
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+.app-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+header, nav, section {
+  background: white;
+  border-radius: 12px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #dce8dc;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+a {
+  text-decoration: none;
+  color: #25603e;
+}
+a.active {
+  font-weight: 700;
+}
+.grid {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 900px) {
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+input, select, textarea, button {
+  padding: 0.4rem 0.55rem;
+  margin-right: 0.4rem;
+}
+.warn {
+  color: #a33200;
+  font-weight: 600;
+}
+.success {
+  color: #1f6a2e;
+  font-weight: 600;
+}
