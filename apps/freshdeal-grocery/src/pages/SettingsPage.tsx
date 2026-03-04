@@ -8,10 +8,10 @@ export const SettingsPage = () => {
   const items = useAppStore((s) => s.groceryItems);
 
   return (
-    <section>
+    <section className="panel">
       <h2>Settings</h2>
-      <label>
-        Whole-food strictness:
+      <label className="field compact">
+        <span>Whole-food strictness</span>
         <select value={strictness} onChange={(e) => setStrictness(e.target.value as typeof strictness)}>
           <option value="strict">Strict</option>
           <option value="balanced">Balanced</option>

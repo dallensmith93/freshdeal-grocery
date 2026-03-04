@@ -1,21 +1,25 @@
 # FreshDeal Grocery
 
-FreshDeal Grocery is a React + TypeScript + Vite app for whole-food grocery planning, deal comparison, and AI suggestions. It ships in demo-first auth mode with Supabase-ready auth integration behind env flags.
+FreshDeal Grocery is a React + TypeScript + Vite app for whole-food grocery planning, deal comparison, and AI suggestions. It uses Supabase auth for sign-up, sign-in, and email verification.
 
-## Quickstart (Demo Mode, No Backend)
+## Quickstart (Supabase Auth Required)
 
 1. `cd apps/freshdeal-grocery`
 2. `npm install`
-3. `npm run dev`
-4. Open the app and login with any email.
+3. Copy `.env.example` to `.env.local`
+4. Fill in Supabase values:
+   - `VITE_ENABLE_SUPABASE_AUTH=true`
+   - `VITE_SUPABASE_URL=...`
+   - `VITE_SUPABASE_ANON_KEY=...`
+5. `npm run dev`
 
-Demo mode is default. It stores only local display identity and partitions persisted data by `localUserId` generated from email hash.
+Without these values, auth initialization will fail with a configuration error.
 
 ## Architecture
 
 - Stack: React + TypeScript + Vite
 - State: Zustand with persisted storage
-- Auth: Adapter-based provider (`demo` default, `supabase` optional)
+- Auth: Supabase email auth (OTP sign-in + email/password signup verification)
 - Routing: Protected `/app/*` routes require active session
 - Data partitioning: localStorage keys are namespaced with `freshdeal:state:<slice>:<localUserId>`
 - AI layer: service abstraction with deterministic offline mock fallback
@@ -40,15 +44,15 @@ Demo mode is default. It stores only local display identity and partitions persi
 - Price history data + buy-now-vs-wait heuristic
 - Provider abstraction and typed domain models for future Supabase tables
 
-## Supabase Real Auth Later
+## Supabase Config
 
-Supabase auth is only enabled when all env vars are present:
+Supabase auth requires all env vars:
 
 - `VITE_ENABLE_SUPABASE_AUTH=true`
 - `VITE_SUPABASE_URL=...`
 - `VITE_SUPABASE_ANON_KEY=...`
 
-If any are missing or Supabase client import fails, the app automatically falls back to demo mode without runtime error.
+If any are missing (or the client import fails), the app does not fall back to demo mode and shows a startup auth configuration error.
 
 ## Commands
 

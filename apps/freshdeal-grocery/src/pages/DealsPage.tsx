@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import { useAppStore } from "../store/useAppStore";
 import { findBestDeal } from "../domain/deals";
 
@@ -11,16 +11,44 @@ export const DealsPage = () => {
   const addDeal = useAppStore((s) => s.addDeal);
   const deals = useAppStore((s) => s.deals);
 
+  const onSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!itemName.trim() || !store.trim()) {
+      return;
+    }
+    addDeal({ itemName, store, price, unitAmount, unitLabel });
+    setItemName("");
+    setPrice(0);
+    setUnitAmount(1);
+  };
+
   return (
-    <section>
+    <section className="panel">
       <h2>Deals</h2>
-      <input placeholder="Item" value={itemName} onChange={(e) => setItemName(e.target.value)} />
-      <input placeholder="Store" value={store} onChange={(e) => setStore(e.target.value)} />
-      <input type="number" step="0.01" value={price} onChange={(e) => setPrice(Number(e.target.value))} />
-      <input type="number" step="0.01" value={unitAmount} onChange={(e) => setUnitAmount(Number(e.target.value))} />
-      <input value={unitLabel} onChange={(e) => setUnitLabel(e.target.value)} />
-      <button onClick={() => addDeal({ itemName, store, price, unitAmount, unitLabel })}>Quick Add Deal</button>
-      <ul>
+      <form className="form-grid form-grid-2" onSubmit={onSubmit}>
+        <label className="field">
+          <span>Item</span>
+          <input placeholder="Apples" value={itemName} onChange={(e) => setItemName(e.target.value)} />
+        </label>
+        <label className="field">
+          <span>Store</span>
+          <input placeholder="Store A" value={store} onChange={(e) => setStore(e.target.value)} />
+        </label>
+        <label className="field">
+          <span>Price</span>
+          <input type="number" step="0.01" value={price} onChange={(e) => setPrice(Number(e.target.value))} />
+        </label>
+        <label className="field">
+          <span>Unit amount</span>
+          <input type="number" step="0.01" value={unitAmount} onChange={(e) => setUnitAmount(Number(e.target.value))} />
+        </label>
+        <label className="field">
+          <span>Unit label</span>
+          <input value={unitLabel} onChange={(e) => setUnitLabel(e.target.value)} />
+        </label>
+        <button className="btn btn-primary" type="submit">Add Deal</button>
+      </form>
+      <ul className="list">
         {deals.map((deal) => {
           const best = findBestDeal(deal.itemName, deals);
           return (

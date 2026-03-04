@@ -7,10 +7,10 @@ export const BudgetPage = () => {
   const estimate = estimateTotal();
 
   return (
-    <section>
+    <section className="panel">
       <h2>Budget</h2>
-      <label>
-        Weekly budget:
+      <label className="field compact">
+        <span>Weekly budget</span>
         <input type="number" value={weeklyBudget} onChange={(e) => setWeeklyBudget(Number(e.target.value))} />
       </label>
       <p>Estimated total: ${estimate.toFixed(2)}</p>

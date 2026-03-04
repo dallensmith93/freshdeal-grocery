@@ -8,15 +8,18 @@ export const AssistantPage = () => {
   const split = useAppStore((s) => s.getStoreSplitPlan);
 
   return (
-    <section>
+    <section className="panel">
       <h2>AI Assistant</h2>
-      <textarea value={mealText} onChange={(e) => setMealText(e.target.value)} />
-      <div>
-        <button onClick={() => generate(mealText)}>Meal text -&gt; list</button>
-        <button onClick={scan}>Scan processed + swaps</button>
+      <label className="field">
+        <span>Describe meals or shopping goals</span>
+        <textarea value={mealText} onChange={(e) => setMealText(e.target.value)} rows={5} />
+      </label>
+      <div className="row">
+        <button className="btn btn-primary" onClick={() => generate(mealText)}>Meal text -&gt; list</button>
+        <button className="btn btn-secondary" onClick={scan}>Scan processed + swaps</button>
       </div>
       <h3>Store split plan</h3>
-      <ul>
+      <ul className="list">
         {split().map((row) => (
           <li key={`${row.itemName}:${row.store}`}>{row.itemName}: {row.store} ({row.reason})</li>
         ))}

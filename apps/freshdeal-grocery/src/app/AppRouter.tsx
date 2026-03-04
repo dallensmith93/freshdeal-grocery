@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "../components/ProtectedRoute";
 import { AppShell } from "../components/AppShell";
 import { LoginPage } from "../pages/LoginPage";
+import { SignupPage } from "../pages/SignupPage";
 import { GroceryPage } from "../pages/GroceryPage";
 import { DealsPage } from "../pages/DealsPage";
 import { BudgetPage } from "../pages/BudgetPage";
@@ -13,6 +14,7 @@ import { SettingsPage } from "../pages/SettingsPage";
 export const AppRouter = () => (
   <Routes>
     <Route path="/login" element={<LoginPage />} />
+    <Route path="/signup" element={<SignupPage />} />
     <Route element={<ProtectedRoute />}>
       <Route path="/app" element={<AppShell />}>
         <Route index element={<Navigate to="grocery" replace />} />

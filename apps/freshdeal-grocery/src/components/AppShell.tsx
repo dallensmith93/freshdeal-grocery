@@ -15,14 +15,17 @@ export const AppShell = () => {
   const { session, logout } = useAuth();
   return (
     <div className="app-shell">
-      <header>
-        <h1>FreshDeal Grocery</h1>
-        <p>{session?.email} ({session?.mode})</p>
-        <button onClick={logout}>Logout</button>
+      <header className="topbar">
+        <div>
+          <p className="eyebrow">FreshDeal</p>
+          <h1>Grocery Command Center</h1>
+          <p className="session-label">{session?.email} ({session?.mode})</p>
+        </div>
+        <button className="btn btn-secondary" onClick={logout}>Logout</button>
       </header>
-      <nav>
+      <nav className="tab-nav">
         {links.map(([to, label]) => (
-          <NavLink key={to} to={to} className={({ isActive }) => (isActive ? "active" : "")}>{label}</NavLink>
+          <NavLink key={to} to={to} className={({ isActive }) => `tab-link${isActive ? " active" : ""}`}>{label}</NavLink>
         ))}
       </nav>
       <main>
